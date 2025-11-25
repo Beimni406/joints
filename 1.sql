@@ -1,0 +1,64 @@
+DROP DATABASE IF EXISTS luxury_dealership;
+CREATE DATABASE luxury_dealership;
+USE luxury_dealership;
+
+-- Dealerships table
+CREATE TABLE dealerships (
+    dealership_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    address VARCHAR(100),
+    phone VARCHAR(20)
+);
+
+-- Vehicles table
+CREATE TABLE vehicles (
+    VIN VARCHAR(20) PRIMARY KEY,
+    make VARCHAR(30),
+    model VARCHAR(30),
+    vehicleType VARCHAR(30),
+    price DECIMAL(10,2),
+    sold BOOLEAN DEFAULT 0
+);
+
+-- Inventory table
+CREATE TABLE inventory (
+    dealership_id INT,
+    VIN VARCHAR(20),
+    FOREIGN KEY (dealership_id) REFERENCES dealerships(dealership_id),
+    FOREIGN KEY (VIN) REFERENCES vehicles(VIN)
+);
+
+-- Sales contracts
+CREATE TABLE sales_contracts (
+    contract_id INT AUTO_INCREMENT PRIMARY KEY,
+    VIN VARCHAR(20),
+    sale_date DATE,
+    price DECIMAL(10,2),
+    FOREIGN KEY (VIN) REFERENCES vehicles(VIN)
+);
+
+-- Luxury dealerships
+INSERT INTO dealerships (name, address, phone) VALUES
+('Philly Luxury Motors', '500 Walnut St, Philadelphia, PA', '215-111-2222'),
+('Elite Auto Gallery', '900 Chestnut St, Philadelphia, PA', '215-333-4444');
+
+-- Luxury vehicles
+INSERT INTO vehicles (VIN, make, model, vehicleType, price, sold) VALUES
+('LX001', 'BMW', 'X5', 'SUV', 65000, 0),
+('LX002', 'Mercedes-Benz', 'C300', 'Sedan', 48000, 1),
+('LX003', 'Audi', 'A6', 'Sedan', 55000, 0),
+('LX004', 'Lexus', 'RX350', 'SUV', 52000, 1),
+('LX005', 'Porsche', 'Cayenne', 'SUV', 85000, 0);
+
+-- Inventory mapping
+INSERT INTO inventory (dealership_id, VIN) VALUES
+(1, 'LX001'),
+(1, 'LX002'),
+(1, 'LX003'),
+(2, 'LX004'),
+(2, 'LX005');
+
+-- Sales history
+INSERT INTO sales_contracts (VIN, sale_date, price) VALUES
+('LX002', '2024-03-21', 47000),
+('LX004', '2024-04-10', 51000);
